@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
-import { Paginator, PostPreview } from "@/components/react";
+import { CardGrid, Paginator, PostCard } from "@/components/react";
 import { getAllPosts, getUniqueTags, groupPostsByYear } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
@@ -68,13 +68,11 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 				pinnedPosts.length > 0 && (
 					<section class="mb-16">
 						<h2 class="title mb-6 text-xl">Pinned Posts</h2>
-						<ul class="grid gap-4" role="list">
+						<CardGrid client:load>
 							{pinnedPosts.map((p) => (
-								<li>
-									<PostPreview post={p} variant="featured" showTags />
-								</li>
+								<PostCard post={p} client:load />
 							))}
-						</ul>
+						</CardGrid>
 					</section>
 				)
 			}
@@ -85,13 +83,13 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 							<span class="sr-only">Posts in</span>
 							{yearKey}
 						</h2>
-						<ul class="mt-5 grid gap-4 text-start">
-							{groupedByYear[yearKey]?.map((p) => (
-								<li>
-									<PostPreview post={p} showTags />
-								</li>
-							))}
-						</ul>
+						<div class="mt-5">
+							<CardGrid client:load>
+								{groupedByYear[yearKey]?.map((p) => (
+									<PostCard post={p} client:load />
+								))}
+							</CardGrid>
+						</div>
 					</section>
 				))
 			}
