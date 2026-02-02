@@ -52,10 +52,9 @@ export function Search() {
 
 	// Handle click outside when dialog is open
 	useEffect(() => {
-		if (isOpen) {
-			window.addEventListener("click", handleBackdropClick);
-			return () => window.removeEventListener("click", handleBackdropClick);
-		}
+		if (!isOpen) return;
+		window.addEventListener("click", handleBackdropClick);
+		return () => window.removeEventListener("click", handleBackdropClick);
 	}, [isOpen, handleBackdropClick]);
 
 	// Initialize Pagefind on idle
