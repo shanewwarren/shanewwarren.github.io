@@ -54,7 +54,7 @@ export function PostPreview({
 								<a
 									key={tag}
 									href={`/tags/${tag}/`}
-									className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-all hover:scale-105 ${getTagColorClasses(tag)}`}
+									className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-all hover:scale-105 hover:brightness-110 ${getTagColorClasses(tag)}`}
 								>
 									{tag}
 								</a>
