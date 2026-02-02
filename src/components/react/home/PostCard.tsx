@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import { cn } from "@/utils/cn";
 import { getTagColorClasses } from "@/utils/tagColors";
 
 interface Props {
@@ -44,7 +45,7 @@ export function PostCard({ post }: Props) {
 			className="group block rounded-lg p-5 shadow-sm ring-1 ring-global-text/8 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-global-text/12"
 			style={{
 				// Clean white/paper background (light mode) / dark paper (dark mode)
-				backgroundColor: "var(--post-card-bg)",
+				backgroundColor: "var(--color-post-card-bg)",
 			}}
 		>
 			<h3 className="line-clamp-2 font-semibold text-global-text transition-colors group-hover:text-accent">
@@ -63,7 +64,10 @@ export function PostCard({ post }: Props) {
 						{tags.slice(0, 3).map((tag) => (
 							<span
 								key={tag}
-								className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getTagColorClasses(tag)}`}
+								className={cn(
+									"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
+									getTagColorClasses(tag),
+								)}
 							>
 								{tag}
 							</span>
@@ -77,16 +81,6 @@ export function PostCard({ post }: Props) {
 					{formatAppleNotesDate(date)}
 				</time>
 			</div>
-
-			{/* CSS custom properties for theming */}
-			<style>{`
-				:root {
-					--post-card-bg: oklch(99.5% 0.002 80);
-				}
-				[data-theme="dark"] {
-					--post-card-bg: oklch(20% 0.015 50);
-				}
-			`}</style>
 		</a>
 	);
 }

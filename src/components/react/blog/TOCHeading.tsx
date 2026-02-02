@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 import type { TocItem } from "@/utils/generateToc";
 
 interface Props {
@@ -8,9 +9,9 @@ export function TOCHeading({ heading }: Props) {
 	const { children, depth, slug, text } = heading;
 
 	return (
-		<li className={depth > 2 ? "ms-2" : ""}>
+		<li className={cn(depth > 2 && "ms-2")}>
 			<a
-				className={`hover:text-accent line-clamp-2 ${depth <= 2 ? "mt-3" : "mt-2 text-xs"}`}
+				className={cn("hover:text-accent line-clamp-2", depth <= 2 ? "mt-3" : "mt-2 text-xs")}
 				href={`#${slug}`}
 			>
 				<span aria-hidden="true" className="me-0.5">

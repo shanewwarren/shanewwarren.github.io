@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { menuLinks, siteConfig } from "@/site.config";
+import { cn } from "@/utils/cn";
 import { Search } from "./Search";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -16,7 +17,7 @@ export function Header({ pathname }: Props) {
 
 	return (
 		<header
-			className={`group relative mb-28 flex items-center sm:ps-18 ${menuOpen ? "menu-open" : ""}`}
+			className={cn("group relative mb-28 flex items-center sm:ps-18", menuOpen && "menu-open")}
 			id="main-header"
 		>
 			<div className="flex sm:flex-col">
@@ -51,7 +52,10 @@ export function Header({ pathname }: Props) {
 				</a>
 				<nav
 					aria-label="Main menu"
-					className={`bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-y px-2 py-4 sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0 ${menuOpen ? "z-50 flex" : ""}`}
+					className={cn(
+						"bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-y px-2 py-4 sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0",
+						menuOpen && "z-50 flex",
+					)}
 					id="navigation-menu"
 				>
 					{menuLinks.map((link) => (
@@ -80,7 +84,10 @@ export function Header({ pathname }: Props) {
 					<span className="sr-only">Open main menu</span>
 					<svg
 						aria-hidden="true"
-						className={`absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all ${menuOpen ? "scale-0 opacity-0" : ""}`}
+						className={cn(
+							"absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all",
+							menuOpen && "scale-0 opacity-0",
+						)}
 						fill="none"
 						focusable="false"
 						stroke="currentColor"
@@ -92,7 +99,10 @@ export function Header({ pathname }: Props) {
 					</svg>
 					<svg
 						aria-hidden="true"
-						className={`text-accent absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all ${menuOpen ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
+						className={cn(
+							"text-accent absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all",
+							menuOpen ? "scale-100 opacity-100" : "scale-0 opacity-0",
+						)}
 						fill="none"
 						focusable="false"
 						stroke="currentColor"
