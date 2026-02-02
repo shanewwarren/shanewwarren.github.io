@@ -1,5 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import type { ElementType } from "react";
+import { getTagColorClasses } from "@/utils/tagColors";
 import { FormattedDate } from "../FormattedDate";
 
 interface Props {
@@ -18,10 +19,13 @@ export function PostPreview({
 	showTags = false,
 }: Props) {
 	const isFeatured = variant === "featured";
-	const cardClasses = `post-card${isFeatured ? " post-card-featured" : ""}`;
+
+	const baseCardClasses =
+		"rounded-xl border border-global-text/10 bg-global-bg px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-global-text/20 hover:shadow-lg hover:shadow-global-text/5";
+	const featuredClasses = isFeatured ? "border-l-[3px] border-l-coral bg-coral/5" : "";
 
 	return (
-		<article className={cardClasses}>
+		<article className={`${baseCardClasses} ${featuredClasses}`}>
 			<Tag>
 				{post.data.draft && (
 					<span className="mr-2 rounded bg-red-500/10 px-1.5 py-0.5 text-xs font-semibold text-red-600">
@@ -47,7 +51,11 @@ export function PostPreview({
 						<span className="text-global-text/30">|</span>
 						<div className="flex flex-wrap gap-1.5">
 							{post.data.tags.slice(0, 3).map((tag) => (
-								<a key={tag} href={`/tags/${tag}/`} className="tag-badge">
+								<a
+									key={tag}
+									href={`/tags/${tag}/`}
+									className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-all hover:scale-105 ${getTagColorClasses(tag)}`}
+								>
 									{tag}
 								</a>
 							))}
