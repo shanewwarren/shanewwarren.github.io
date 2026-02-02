@@ -11,7 +11,7 @@ This is a personal blog/portfolio site built with **Astro 5** using the Astro Ca
 **Always use `bun` instead of `npm` for all package management and scripts.**
 
 ```bash
-bun run dev        # Start dev server at localhost:3000
+bun run dev        # Start dev server at localhost:4321 (assume running)
 bun run build      # Production build to ./dist/
 bun run postbuild  # Generate Pagefind search index (run after build)
 bun run check      # Type check + Biome linting
