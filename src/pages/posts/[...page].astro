@@ -67,10 +67,10 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 				pinnedPosts.length > 0 && (
 					<section class="mb-16">
 						<h2 class="title mb-6 text-xl">Pinned Posts</h2>
-						<ul class="space-y-4" role="list">
+						<ul class="grid gap-4" role="list">
 							{pinnedPosts.map((p) => (
-								<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-									<PostPreview post={p} />
+								<li>
+									<PostPreview post={p} variant="featured" showTags />
 								</li>
 							))}
 						</ul>
@@ -84,10 +84,10 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 							<span class="sr-only">Posts in</span>
 							{yearKey}
 						</h2>
-						<ul class="mt-5 space-y-4 text-start">
+						<ul class="mt-5 grid gap-4 text-start">
 							{groupedByYear[yearKey]?.map((p) => (
-								<li class="grid gap-1 sm:grid-cols-[auto_1fr] sm:[&_q]:col-start-2">
-									<PostPreview post={p} />
+								<li>
+									<PostPreview post={p} showTags />
 								</li>
 							))}
 						</ul>
@@ -121,8 +121,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 					<ul class="flex flex-wrap gap-2">
 						{uniqueTags.map((tag) => (
 							<li>
-								<a class="cactus-link flex items-center justify-center" href={`/tags/${tag}/`}>
-									<span aria-hidden="true">#</span>
+								<a class="tag-badge" href={`/tags/${tag}/`}>
 									<span class="sr-only">View all posts with the tag</span>
 									{tag}
 								</a>

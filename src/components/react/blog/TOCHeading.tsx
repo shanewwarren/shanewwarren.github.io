@@ -10,7 +10,7 @@ export function TOCHeading({ heading }: Props) {
 	return (
 		<li className={depth > 2 ? "ms-2" : ""}>
 			<a
-				className={`line-clamp-2 hover:text-accent ${depth <= 2 ? "mt-3" : "mt-2 text-xs"}`}
+				className={`hover:text-accent line-clamp-2 ${depth <= 2 ? "mt-3" : "mt-2 text-xs"}`}
 				href={`#${slug}`}
 			>
 				<span aria-hidden="true" className="me-0.5">

@@ -1,26 +1,60 @@
 import type { CollectionEntry } from "astro:content";
+import type { ElementType } from "react";
 import { FormattedDate } from "../FormattedDate";
 
 interface Props {
-	as?: keyof JSX.IntrinsicElements;
+	as?: ElementType;
 	post: CollectionEntry<"post">;
-	withDesc?: boolean;
+	variant?: "default" | "featured";
+	showDescription?: boolean;
+	showTags?: boolean;
 }
 
-export function PostPreview({ as: Tag = "div", post, withDesc = false }: Props) {
+export function PostPreview({
+	as: Tag = "div",
+	post,
+	variant = "default",
+	showDescription = true,
+	showTags = false,
+}: Props) {
+	const isFeatured = variant === "featured";
+	const cardClasses = `post-card${isFeatured ? " post-card-featured" : ""}`;
+
 	return (
-		<>
-			<FormattedDate
-				className="min-w-30 font-semibold text-gray-600 dark:text-gray-400"
-				date={post.data.publishDate}
-			/>
+		<article className={cardClasses}>
 			<Tag>
-				{post.data.draft && <span className="text-red-500">(Draft) </span>}
-				<a className="cactus-link" href={`/posts/${post.id}/`}>
+				{post.data.draft && (
+					<span className="mr-2 text-xs font-medium tracking-wide text-red-500 uppercase">
+						Draft
+					</span>
+				)}
+				<a
+					className="text-accent-2 hover:text-accent leading-snug font-medium no-underline transition-colors"
+					href={`/posts/${post.id}/`}
+				>
 					{post.data.title}
 				</a>
 			</Tag>
-			{withDesc && <q className="line-clamp-3 italic">{post.data.description}</q>}
-		</>
+			{showDescription && post.data.description && (
+				<p className="text-muted mt-2 line-clamp-2 text-sm leading-relaxed">
+					{post.data.description}
+				</p>
+			)}
+			<div className="text-muted mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+				<FormattedDate date={post.data.publishDate} />
+				{showTags && post.data.tags && post.data.tags.length > 0 && (
+					<>
+						<span className="text-global-text/20">|</span>
+						<div className="flex flex-wrap gap-1.5">
+							{post.data.tags.slice(0, 3).map((tag) => (
+								<a key={tag} href={`/tags/${tag}/`} className="tag-badge">
+									{tag}
+								</a>
+							))}
+						</div>
+					</>
+				)}
+			</div>
+		</article>
 	);
 }

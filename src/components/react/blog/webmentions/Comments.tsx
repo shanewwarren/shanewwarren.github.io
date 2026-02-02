@@ -70,7 +70,7 @@ export function Comments({ mentions }: Props) {
 									<Icon icon="mdi:open-in-new" className="h-5 w-5" aria-hidden="true" />
 								</a>
 							</div>
-							<p className="comment-content mt-1 mb-0 whitespace-pre-wrap [word-break:break-word]">
+							<p className="comment-content mt-1 mb-0 [word-break:break-word] whitespace-pre-wrap">
 								{mention.content?.text}
 							</p>
 						</div>
