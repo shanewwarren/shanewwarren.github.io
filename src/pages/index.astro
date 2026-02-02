@@ -1,23 +1,28 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
-import Note from "@/components/note/Note.astro";
-import { PostPreview, SocialList } from "@/components/react";
-import { getAllPosts } from "@/data/post";
+import {
+	CardGrid,
+	FolderCard,
+	FolderGrid,
+	NoteCard,
+	PostCard,
+	SocialList,
+} from "@/components/react";
+import { getAllPosts, getCategoriesWithCount } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
 // Posts
-const MAX_POSTS = 10;
+const MAX_POSTS = 6;
 const allPosts = await getAllPosts();
 const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
 const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 
-// Pinned Posts, set to a max of 3;
-const MAX_PINNED_POSTS = 3;
-const pinnedPosts = allPostsByDate.filter((p) => p.data.pinned).slice(0, MAX_PINNED_POSTS);
+// Categories
+const categories = getCategoriesWithCount(allPosts);
 
 // Notes
-const MAX_NOTES = 5;
+const MAX_NOTES = 4;
 const allNotes = await getCollection("note");
 const latestNotes = allNotes
 	.sort(collectionDateSort)
@@ -25,53 +30,59 @@ const latestNotes = allNotes
 ---
 
 <PageLayout meta={{ title: "Home" }}>
+	{/* Hero Section */}
 	<section>
-		<h1 class="title mb-12">Hey, I'm Shane</h1>
-		<p class="mb-4">
-			Welcome to my corner of the internet. This is where I work through ideas, document projects in
-			progress, and occasionally share what I'm learning along the way.
+		<h1 class="title mb-6">Hey, I'm Shane</h1>
+		<p class="mb-4 text-global-text/80">
+			Welcome to my corner of the internet. This is where I work through ideas, document
+			projects in progress, and occasionally share what I'm learning along the way.
 		</p>
 		<SocialList />
 	</section>
-	{
-		pinnedPosts.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title mb-6 text-xl">Pinned Posts</h2>
-				<ul class="grid gap-4" role="list">
-					{pinnedPosts.map((p) => (
-						<li>
-							<PostPreview post={p} variant="featured" showTags />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
+
+	{/* Folders Section */}
 	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">Posts</a></h2>
-		<ul class="grid gap-4" role="list">
+		<h2 class="title mb-6 text-xl">Browse</h2>
+		<FolderGrid client:load>
 			{
-				latestPosts.map((p) => (
-					<li>
-						<PostPreview post={p} showTags />
-					</li>
+				categories.map((cat) => (
+					<FolderCard
+						name={cat.name}
+						count={cat.count}
+						href={`/category/${cat.name}/`}
+						client:load
+					/>
 				))
 			}
-		</ul>
+		</FolderGrid>
 	</section>
+
+	{/* Recent Posts */}
+	<section class="mt-16">
+		<div class="mb-6 flex items-baseline justify-between">
+			<h2 class="title text-xl">Recent</h2>
+			<a href="/posts/" class="text-sm text-accent hover:underline">View all →</a>
+		</div>
+		<CardGrid client:load>
+			{latestPosts.map((post) => <PostCard post={post} client:load />)}
+		</CardGrid>
+	</section>
+
+	{/* Notes */}
 	{
 		latestNotes.length > 0 && (
 			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/notes/">Notes</a>
-				</h2>
-				<ul class="space-y-6" role="list">
+				<div class="mb-6 flex items-baseline justify-between">
+					<h2 class="title text-xl">Notes</h2>
+					<a href="/notes/" class="text-sm text-accent hover:underline">
+						View all →
+					</a>
+				</div>
+				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					{latestNotes.map((note) => (
-						<li>
-							<Note note={note} as="h3" isPreview />
-						</li>
+						<NoteCard note={note} client:load />
 					))}
-				</ul>
+				</div>
 			</section>
 		)
 	}

@@ -29,6 +29,8 @@
 		"astro-icon": "^1.1.5",
 		"astro-robots-txt": "^1.0.0",
 		"astro-webmanifest": "^1.0.0",
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
 		"cssnano": "^7.1.2",
 		"hastscript": "^9.0.0",
 		"mdast-util-directive": "^3.0.0",
@@ -43,6 +45,7 @@
 		"satori": "0.18.3",
 		"satori-html": "^0.3.2",
 		"sharp": "^0.34.5",
+		"tailwind-merge": "^3.4.0",
 		"unified": "^11.0.5",
 		"unist-util-visit": "^5.0.0"
 	},
@@ -68,12 +71,7 @@
 		"vite": "6.4.1"
 	},
 	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@biomejs/biome",
-			"@tailwindcss/oxide",
-			"esbuild",
-			"sharp"
-		],
+		"onlyBuiltDependencies": ["@biomejs/biome", "@tailwindcss/oxide", "esbuild", "sharp"],
 		"overrides": {
 			"sharp": "^0.34.5"
 		}

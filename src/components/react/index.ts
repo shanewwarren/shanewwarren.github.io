@@ -7,6 +7,7 @@ export { Likes } from "./blog/webmentions/Likes";
 export { Footer } from "./Footer";
 export { FormattedDate } from "./FormattedDate";
 export { Header } from "./Header";
+export { CardGrid, FolderCard, FolderGrid, NoteCard, PostCard } from "./home";
 export { Paginator } from "./Paginator";
 export { Search } from "./Search";
 export { SkipLink } from "./SkipLink";

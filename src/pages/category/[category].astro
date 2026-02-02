@@ -1,0 +1,57 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { Icon } from "astro-icon/components";
+import { CardGrid, PostCard } from "@/components/react";
+import { getAllPosts, getPostsByCategory } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { CATEGORY_COLORS, type Category } from "@/utils/cardColors";
+import { collectionDateSort } from "@/utils/date";
+
+export const getStaticPaths = (async () => {
+	const categories: Category[] = ["projects", "learning", "life"];
+	const allPosts = await getAllPosts();
+	const sortedPosts = allPosts.sort(collectionDateSort);
+
+	return categories.map((category) => {
+		const postsInCategory = getPostsByCategory(sortedPosts, category);
+		return {
+			params: { category },
+			props: { posts: postsInCategory, category },
+		};
+	});
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { posts, category } = Astro.props;
+const categoryInfo = CATEGORY_COLORS[category];
+
+const meta = {
+	description: `All posts in the ${categoryInfo.label} category`,
+	title: categoryInfo.label,
+};
+---
+
+<PageLayout meta={meta}>
+	<nav class="mb-8" aria-label="Breadcrumbs">
+		<ul class="flex items-center">
+			<li class="flex items-center">
+				<a class="text-accent" href="/">Home</a>
+				<Icon aria-hidden="true" name="mdi:chevron-right" class="mx-1.5" />
+			</li>
+			<li aria-current="page">{categoryInfo.label}</li>
+		</ul>
+	</nav>
+
+	<h1 class="title mb-8">{categoryInfo.label}</h1>
+
+	{posts.length === 0 ? (
+		<p class="text-muted">No posts in this category yet.</p>
+	) : (
+		<CardGrid client:load>
+			{posts.map((post) => (
+				<PostCard post={post} client:load />
+			))}
+		</CardGrid>
+	)}
+</PageLayout>

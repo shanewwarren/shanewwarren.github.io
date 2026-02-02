@@ -1,6 +1,6 @@
 ---
 title: Hello, Welcome
-description: An introduction to using the note feature in Astro Cactus
+description: An introduction to using the note feature in Astro Cactus, this can get a little long so let's see how it reacts if it's a bit bigger.
 publishDate: "2024-10-14T11:23:00Z"
 ---
 
