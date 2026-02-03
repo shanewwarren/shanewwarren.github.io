@@ -4,6 +4,9 @@ description: "From instant coffee to pour-over snob - how I fell down the rabbit
 publishDate: "25 Dec 2024"
 tags: ["coffee", "hobbies", "life"]
 category: "life"
+coverImage:
+  src: "./cover.jpg"
+  alt: "A warm cup of coffee with latte art"
 ---
 
 ## The Beginning

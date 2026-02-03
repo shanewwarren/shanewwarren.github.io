@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
+import { getImage } from "astro:assets";
 import {
 	CardGrid,
 	FolderCard,
@@ -17,6 +18,15 @@ const MAX_POSTS = 6;
 const allPosts = await getAllPosts();
 const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
 const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
+
+// Resolve cover image URLs for posts
+const postCoverImages = new Map<string, string>();
+for (const post of latestPosts) {
+	if (post.data.coverImage) {
+		const image = await getImage({ src: post.data.coverImage.src, width: 600 });
+		postCoverImages.set(post.id, image.src);
+	}
+}
 
 // Categories
 const categories = getCategoriesWithCount(allPosts);
@@ -64,7 +74,7 @@ const latestNotes = allNotes
 			<a href="/posts/" class="text-sm text-accent hover:underline">View all →</a>
 		</div>
 		<CardGrid client:load>
-			{latestPosts.map((post) => <PostCard post={post} client:load />)}
+			{latestPosts.map((post) => <PostCard post={post} coverImageSrc={postCoverImages.get(post.id)} client:load />)}
 		</CardGrid>
 	</section>
 

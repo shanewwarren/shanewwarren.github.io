@@ -4,6 +4,9 @@ description: "A collection of TypeScript patterns and tricks that have improved 
 publishDate: "15 Jan 2025"
 tags: ["typescript", "javascript", "tips"]
 category: "learning"
+coverImage:
+  src: "./cover.jpg"
+  alt: "Code on a computer screen"
 ---
 
 ## Introduction

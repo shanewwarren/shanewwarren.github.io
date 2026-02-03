@@ -4,6 +4,9 @@ description: "A tour of my current workspace and the gear I use daily"
 publishDate: "10 Jan 2025"
 tags: ["setup", "workspace", "gear"]
 category: "life"
+coverImage:
+  src: "./cover.jpg"
+  alt: "Clean home office desk setup with monitor and keyboard"
 ---
 
 ## The Desk

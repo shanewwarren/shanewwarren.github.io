@@ -4,6 +4,9 @@ description: "How I finally created a morning routine after years of failed atte
 publishDate: "20 Jan 2025"
 tags: ["productivity", "habits", "life"]
 category: "life"
+coverImage:
+  src: "./cover.jpg"
+  alt: "Peaceful sunrise through a window"
 ---
 
 ## The Problem

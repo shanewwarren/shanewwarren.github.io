@@ -4,6 +4,9 @@ description: "Books I'm planning to read this year and why I chose them"
 publishDate: "5 Jan 2025"
 tags: ["books", "reading", "goals"]
 category: "life"
+coverImage:
+  src: "./cover.jpg"
+  alt: "Stack of books on a wooden table"
 ---
 
 ## Fiction

@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { CardGrid, Paginator, PostCard } from "@/components/react";
 import { getAllPosts, getTagMeta, getUniqueTags } from "@/data/post";
@@ -28,6 +29,15 @@ const { tag } = Astro.params;
 const tagMeta = await getTagMeta(tag);
 
 const TagContent = tagMeta ? (await render(tagMeta)).Content : null;
+
+// Resolve cover image URLs for posts
+const postCoverImages = new Map<string, string>();
+for (const post of page.data) {
+	if (post.data.coverImage) {
+		const image = await getImage({ src: post.data.coverImage.src, width: 600 });
+		postCoverImages.set(post.id, image.src);
+	}
+}
 
 const meta = {
 	description: tagMeta?.data.description ?? `View all posts with the tag - ${tag}`,
@@ -66,7 +76,7 @@ const paginationProps = {
 		{TagContent && <TagContent />}
 	</div>
 	<CardGrid client:load>
-		{page.data.map((p) => <PostCard post={p} client:load />)}
+		{page.data.map((p) => <PostCard post={p} coverImageSrc={postCoverImages.get(p.id)} client:load />)}
 	</CardGrid>
 	<Paginator {...paginationProps} />
 </PageLayout>

@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { CardGrid, PostCard } from "@/components/react";
 import { getAllPosts, getPostsByCategory } from "@/data/post";
@@ -26,6 +27,15 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { posts, category } = Astro.props;
 const categoryInfo = CATEGORY_COLORS[category];
 
+// Resolve cover image URLs for posts
+const postCoverImages = new Map<string, string>();
+for (const post of posts) {
+	if (post.data.coverImage) {
+		const image = await getImage({ src: post.data.coverImage.src, width: 600 });
+		postCoverImages.set(post.id, image.src);
+	}
+}
+
 const meta = {
 	description: `All posts in the ${categoryInfo.label} category`,
 	title: categoryInfo.label,
@@ -50,7 +60,7 @@ const meta = {
 	) : (
 		<CardGrid client:load>
 			{posts.map((post) => (
-				<PostCard post={post} client:load />
+				<PostCard post={post} coverImageSrc={postCoverImages.get(post.id)} client:load />
 			))}
 		</CardGrid>
 	)}
