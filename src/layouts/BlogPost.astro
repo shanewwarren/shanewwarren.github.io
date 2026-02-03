@@ -2,7 +2,12 @@
 import { type CollectionEntry, render } from "astro:content";
 
 import Masthead from "@/components/blog/Masthead.astro";
+import PostNavigation from "@/components/blog/PostNavigation.astro";
+import RelatedPosts from "@/components/blog/RelatedPosts.astro";
 import WebMentions from "@/components/blog/webmentions/index.astro";
+import { ShareButtons } from "@/components/react";
+import { getAllPosts, getAdjacentPosts, getRelatedPosts } from "@/data/post";
+import { siteConfig } from "@/site.config";
 
 import BaseLayout from "./Base.astro";
 
@@ -16,6 +21,33 @@ const socialImage = ogImage ?? `/og-image/${post.id}.png`;
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
 const { remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
+
+// Get all posts for related/adjacent calculations
+const allPosts = await getAllPosts();
+const relatedPosts = getRelatedPosts(post, allPosts, 3);
+const { prev, next } = getAdjacentPosts(post, allPosts);
+
+// JSON-LD BlogPosting schema
+const canonicalURL = new URL(`/posts/${post.id}/`, Astro.site);
+const socialImageURL = new URL(socialImage, Astro.site).href;
+const blogPostingSchema = {
+	"@context": "https://schema.org",
+	"@type": "BlogPosting",
+	headline: title,
+	description: description,
+	author: {
+		"@type": "Person",
+		name: siteConfig.author,
+		url: new URL("/about/", Astro.site).href,
+	},
+	datePublished: publishDate.toISOString(),
+	dateModified: updatedDate?.toISOString() ?? publishDate.toISOString(),
+	image: socialImageURL,
+	mainEntityOfPage: {
+		"@type": "WebPage",
+		"@id": canonicalURL.href,
+	},
+};
 ---
 
 <BaseLayout
@@ -26,8 +58,14 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 		title,
 	}}
 >
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
 	<article class="grow break-words" data-pagefind-body>
 		<div id="blog-hero" class="mb-10"><Masthead content={post} readingTime={readingTime} /></div>
+
+		{/* Share buttons */}
+		<div class="mb-6">
+			<ShareButtons title={title} url={canonicalURL.href} client:load />
+		</div>
 
 		{/* Divider */}
 		<hr class="border-global-text/10 mb-10" />
@@ -38,6 +76,12 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 			<slot />
 			<WebMentions />
 		</div>
+
+		{/* Post Navigation */}
+		<PostNavigation prev={prev} next={next} />
+
+		{/* Related Posts */}
+		<RelatedPosts posts={relatedPosts} />
 	</article>
 	<button
 		class="hover:border-link fixed end-4 bottom-8 z-90 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all transition-discrete duration-300 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12 dark:bg-zinc-700"

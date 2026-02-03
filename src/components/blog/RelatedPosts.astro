@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import { PostCard, CardGrid } from "@/components/react";
+
+interface Props {
+	posts: CollectionEntry<"post">[];
+}
+
+const { posts } = Astro.props;
+
+// Resolve cover image URLs for related posts
+const postCoverImages = new Map<string, string>();
+for (const post of posts) {
+	if (post.data.coverImage) {
+		const image = await getImage({ src: post.data.coverImage.src, width: 600 });
+		postCoverImages.set(post.id, image.src);
+	}
+}
+---
+
+{
+	posts.length > 0 && (
+		<section class="mt-16">
+			<h2 class="title mb-6 text-xl">Related Posts</h2>
+			<CardGrid client:load>
+				{posts.map((post) => (
+					<PostCard post={post} coverImageSrc={postCoverImages.get(post.id)} client:load />
+				))}
+			</CardGrid>
+		</section>
+	)
+}

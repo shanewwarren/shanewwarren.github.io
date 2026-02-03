@@ -81,3 +81,56 @@ export function getUniqueTagsWithCount(posts: CollectionEntry<"post">[]): [strin
 		),
 	].sort((a, b) => b[1] - a[1]);
 }
+
+/** Get related posts based on shared tags
+ *  Returns posts that share at least one tag with the current post,
+ *  sorted by number of shared tags (most relevant first).
+ *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
+ */
+export function getRelatedPosts(
+	currentPost: CollectionEntry<"post">,
+	allPosts: CollectionEntry<"post">[],
+	limit = 3,
+): CollectionEntry<"post">[] {
+	const currentTags = new Set(currentPost.data.tags ?? []);
+
+	if (currentTags.size === 0) return [];
+
+	const postsWithScore = allPosts
+		.filter((post) => post.id !== currentPost.id)
+		.map((post) => {
+			const postTags = post.data.tags ?? [];
+			const sharedTagCount = postTags.filter((tag) => currentTags.has(tag)).length;
+			return { post, sharedTagCount };
+		})
+		.filter(({ sharedTagCount }) => sharedTagCount > 0)
+		.sort((a, b) => b.sharedTagCount - a.sharedTagCount);
+
+	return postsWithScore.slice(0, limit).map(({ post }) => post);
+}
+
+/** Get adjacent posts (previous and next) by publish date
+ *  Returns the posts immediately before (older) and after (newer) the current post.
+ *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
+ */
+export function getAdjacentPosts(
+	currentPost: CollectionEntry<"post">,
+	allPosts: CollectionEntry<"post">[],
+): { prev: CollectionEntry<"post"> | null; next: CollectionEntry<"post"> | null } {
+	// Sort by publishDate descending (newest first)
+	const sortedPosts = [...allPosts].sort(
+		(a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+	);
+
+	const currentIndex = sortedPosts.findIndex((post) => post.id === currentPost.id);
+
+	if (currentIndex === -1) {
+		return { prev: null, next: null };
+	}
+
+	// Previous is older (higher index), Next is newer (lower index)
+	const prev = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] ?? null : null;
+	const next = currentIndex > 0 ? sortedPosts[currentIndex - 1] ?? null : null;
+
+	return { prev, next };
+}

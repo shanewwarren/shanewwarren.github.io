@@ -1,5 +1,6 @@
 export { Masthead } from "./blog/Masthead";
 export { PostPreview } from "./blog/PostPreview";
+export { ShareButtons } from "./blog/ShareButtons";
 export { TOC } from "./blog/TOC";
 export { TOCHeading } from "./blog/TOCHeading";
 export { Comments } from "./blog/webmentions/Comments";
